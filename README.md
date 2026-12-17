@@ -17,4 +17,4 @@ npm run build        # writes app-src/out
 cp -r out/. ..       # copy the export to the repo root, which GitHub Pages serves
 ```
 
-Live maps use City of Calgary Open Data (building permits, transit routes), CARTO basemaps and OpenStreetMap data.
+Live maps use City of Calgary Open Data (building permits, transit routes), Esri basemaps and OpenStreetMap data.

@@ -5,18 +5,20 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 
 /* Live Leaflet maps. Permits and transit routes load from the City of Calgary open data portal (Socrata). */
 const CALGARY = [51.0447, -114.0719];
-const BASEMAP = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_{l}/MapServer/tile/{z}/{y}/{x}';
+const ATTR = 'Tiles &copy; <a href="https://www.esri.com">Esri</a>, HERE, Garmin, &copy; OpenStreetMap contributors';
 const PERMITS = 'https://data.calgary.ca/resource/c2es-76ed.json';
 const ROUTES = 'https://data.calgary.ca/resource/hpnd-riq4.geojson?$limit=1000';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const CLASS_COLORS = { Residential: '#6cb8ff', Commercial: '#ff8a73', Industrial: '#ffd166', Institutional: '#b39dff' };
+const CLASS_COLORS = { New: '#6cb8ff', Improvement: '#ff8a73', Demolition: '#ffd166' };
+const LIMIT = 5000;
 
 async function base(el, zoom = 11) {
   const L = (await import('leaflet')).default;
   const map = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView(CALGARY, zoom);
-  L.tileLayer(BASEMAP, { attribution: ATTR, subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+  L.tileLayer(ESRI.replace('{l}', 'Base'), { attribution: ATTR, maxZoom: 16 }).addTo(map);
+  L.tileLayer(ESRI.replace('{l}', 'Reference'), { maxZoom: 16, pane: 'shadowPane' }).addTo(map);
   return { L, map };
 }
 
@@ -27,10 +29,12 @@ async function permits(el, setInfo, days) {
   const q = new URLSearchParams({
     $select: 'issueddate,workclassgroup,contractorname,communityname,originaladdress,latitude,longitude',
     $where: `issueddate >= '${ymd(since)}T00:00:00' AND latitude IS NOT NULL`,
-    $order: 'issueddate DESC', $limit: '3000',
+    $order: 'issueddate DESC', $limit: String(LIMIT),
   });
   const rows = await fetch(`${PERMITS}?${q}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const group = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50 });
+  const group = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50,
+    iconCreateFunction: c => { const n = c.getChildCount(), s = n < 20 ? 34 : n < 100 ? 42 : 52;
+      return L.divIcon({ html: `<span>${n}</span>`, className: 'pcluster', iconSize: [s, s] }); } });
   const counts = {};
   for (const p of rows) {
     const lat = +p.latitude, lng = +p.longitude; if (!lat || !lng) continue;
@@ -40,7 +44,7 @@ async function permits(el, setInfo, days) {
       .addTo(group);
   }
   map.addLayer(group);
-  setInfo({ n: rows.length, counts, since: ymd(since) });
+  setInfo({ n: rows.length, capped: rows.length >= LIMIT, counts, since: ymd(since) });
   return map;
 }
 
@@ -109,7 +113,7 @@ export default function LiveMap({ kind, days = 60, height = 460 }) {
       {err && <div className="map-status err">{err}</div>}
       <div className="map-legend">
         {kind === 'permits' && info && <>
-          <strong>{info.n.toLocaleString()}</strong> permits issued since {info.since}
+          {info.capped ? 'Latest ' : ''}<strong>{info.n.toLocaleString()}</strong> permits issued since {info.since}
           <span className="keys">{Object.entries(info.counts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) =>
             <span key={k}><i style={{ background: CLASS_COLORS[k] || '#a3b4c0' }} />{k} {v}</span>)}</span>
         </>}
