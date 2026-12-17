@@ -343,7 +343,7 @@ function paint(){
  }
  for(const [t,ll,o] of labels){
   if(d3.geoDistance(ll,c)>1.4)continue;
-  const [x,y]=pr(ll),tw=ctx.measureText(t).width,lx=x+o[0],ly=y+o[1];
+  const [x,y]=pr(ll),tw=ctx.measureText(t).width,ly=y+o[1];let lx=x+o[0];if(lx+tw+10>w)lx=x-o[0]-tw;if(lx<8)lx=8;
   ctx.fillStyle='#0b141be6';ctx.beginPath();ctx.roundRect(lx-8,ly-15,tw+16,23,7);ctx.fill();
   ctx.fillStyle='#eef3f6';ctx.fillText(t,lx,ly);
  }
