@@ -130,6 +130,23 @@ nav .hire{text-decoration:none;background:#fff;color:var(--night);font-weight:60
 footer{background:var(--night);color:var(--night-soft);border-top:1px solid #ffffff14;padding:22px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
+/* contour texture */
+.topo-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.topo-bg path{fill:none;stroke:#6cb8ff;stroke-opacity:.09;stroke-width:1}
+.topo-bg path.k{stroke-opacity:.16;stroke-width:1.4}
+.contact{position:relative;overflow:hidden}.contact .wrap{position:relative}
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.step{position:relative;padding:0 14px}
+.step:not(:last-child)::after{content:"";position:absolute;top:54px;right:-10px;width:20px;height:2px;background:var(--acc);opacity:.5}
+.step svg{width:100%;max-width:150px;height:110px;display:block;margin:0 auto 14px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--soft);margin:0 0 8px}
+.step .tools{font-size:13px;font-weight:600;color:var(--acc)}
+.thumb{margin:-26px -26px 6px;height:180px;background:var(--night);overflow:hidden;border-radius:16px 16px 0 0;position:relative}
+.thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+@media(max-width:920px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}.step::after{display:none}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:920px){.hero .wrap,.feature{grid-template-columns:minmax(0,1fr)}.globe{max-width:440px}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
 @media(max-width:640px){.grid,.edu,.skills{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:28px minmax(0,1fr);gap:0 14px}.item .dot{grid-row:1 / span 2;grid-column:1}.item .date{grid-column:2;text-align:left;padding:0}.item .body{grid-column:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
@@ -139,11 +156,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <a class="skip" href="#experience">Skip to experience</a>
 <nav><div class="wrap">
  <a class="logo" href="#top"><img src="headshot.jpg" alt="" width="32" height="32">Nishath Ruksana</a>
- <div class="links"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></div>
+ <div class="links"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#workflow">Workflow</a><a href="#skills">Skills</a><a href="#education">Education</a></div>
  <a class="hire" href="#contact">Contact</a>
 </div></nav>
 
 <header class="hero" id="top">
+ <svg class="topo-bg" aria-hidden="true"></svg>
  <div class="wrap">
   <div>
    <div class="me"><img src="headshot.jpg" alt="Portrait of Nishath Ruksana" width="104" height="104"><span class="status" style="margin:0"><b></b>Open to Web/GIS developer roles in Calgary</span></div>
@@ -191,14 +209,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
  </div>
 </section>
 
-<section class="band" id="skills">
+<section class="band" id="workflow">
+ <div class="wrap">
+  <div class="head"><h2>From raw data to a web map</h2><p>The GIS workflow I’ve run at TCS, in freelance work and in my own projects.</p></div>
+  <div class="flow" id="flow"></div>
+ </div>
+</section>
+
+<section class="band alt" id="skills">
  <div class="wrap">
   <div class="head"><h2>Skills</h2><p>The full path from raw spatial data to a map in the browser.</p></div>
   <div class="skills" id="sk"></div>
  </div>
 </section>
 
-<section class="band alt" id="education">
+<section class="band" id="education">
  <div class="wrap">
   <div class="head"><h2>Education and learning</h2></div>
   <div class="edu">
@@ -216,6 +241,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 </section>
 
 <section class="band contact" id="contact">
+ <svg class="topo-bg" aria-hidden="true"></svg>
  <div class="wrap">
   <h2>Let’s build something on the map</h2>
   <p>I’m looking for Web/GIS developer roles and mapping projects. The quickest way to reach me is email.</p>
@@ -282,12 +308,24 @@ const svgi=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 const gh='https://github.com/NishathRuksana/';
 const projects=[
- {i:'pin',t:'Calgary Permits Explorer',w:'Mar 2025',d:'Interactive map of building permits from the Open Calgary API, with date filters, marker clustering, permit detail popups and Mapbox traffic incident layers.',s:['Leaflet','Mapbox','MarkerCluster','GeoJSON'],l:[['View code',gh+'Project-3_NishathRuksana']]},
- {i:'signal',t:'IoT Geoweb Tracker',w:'Mar 2025',d:'Turns a smartphone into an IoT sensor. Streams location and temperature as GeoJSON over MQTT and plots colour-coded readings on a live map.',s:['MQTT','Leaflet','Geolocation API'],l:[['Open live app','https://nishathruksana.github.io/ENGO-651_Project-5/'],['View code',gh+'ENGO-651_Project-5']]},
- {i:'line',t:'Polyline Simplifier',w:'Apr 2025',d:'Draw a line on a map of Calgary and simplify its geometry in the browser with Turf.js, comparing the original and simplified shapes.',s:['Turf.js','Leaflet.draw','OpenStreetMap'],l:[['View code',gh+'ENGO-651_Project-6']]},
- {i:'book',t:'Book Search and Review',w:'Feb 2025',d:'Flask web app with user sign-in, search by title, author or ISBN, external API integration and user reviews, in an MVC-style structure.',s:['Flask','PostgreSQL','REST APIs'],l:[['View code',gh+'Book_Review_Web_App']]}
+ {th:'permits',i:'pin',t:'Calgary Permits Explorer',w:'Mar 2025',d:'Interactive map of building permits from the Open Calgary API, with date filters, marker clustering, permit detail popups and Mapbox traffic incident layers.',s:['Leaflet','Mapbox','MarkerCluster','GeoJSON'],l:[['View code',gh+'Project-3_NishathRuksana']]},
+ {img:'iot-tracker.jpg',i:'signal',t:'IoT Geoweb Tracker',w:'Mar 2025',d:'Turns a smartphone into an IoT sensor. Streams location and temperature as GeoJSON over MQTT and plots colour-coded readings on a live map.',s:['MQTT','Leaflet','Geolocation API'],l:[['Open live app','https://nishathruksana.github.io/ENGO-651_Project-5/'],['View code',gh+'ENGO-651_Project-5']]},
+ {th:'simplify',i:'line',t:'Polyline Simplifier',w:'Apr 2025',d:'Draw a line on a map of Calgary and simplify its geometry in the browser with Turf.js, comparing the original and simplified shapes.',s:['Turf.js','Leaflet.draw','OpenStreetMap'],l:[['View code',gh+'ENGO-651_Project-6']]},
+ {th:'books',i:'book',t:'Book Search and Review',w:'Feb 2025',d:'Flask web app with user sign-in, search by title, author or ISBN, external API integration and user reviews, in an MVC-style structure.',s:['Flask','PostgreSQL','REST APIs'],l:[['View code',gh+'Book_Review_Web_App']]}
 ];
-$('cards').innerHTML=projects.map(p=>`<article class="card"><div class="top"><span class="ic">${svgi(p.i)}</span><span>${p.w}</span></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.s.map(x=>`<span>${x}</span>`).join('')}</div><div class="links">${p.l.map(([a,h])=>`<a href="${h}">${a}</a>`).join('')}</div></article>`).join('');
+const TH={
+ permits:()=>{let g='';for(let x=0;x<=400;x+=36)g+=`<path d="M${x} 0V180" stroke="#ffffff12" stroke-width="${x%108?1:5}"/>`;for(let y=0;y<=180;y+=30)g+=`<path d="M0 ${y}H400" stroke="#ffffff12" stroke-width="${y%90?1:5}"/>`;
+  g+='<path d="M-10 130 C80 110 150 160 240 140 S360 90 410 100" stroke="#2a78c0" stroke-opacity=".55" stroke-width="12" fill="none"/>';
+  g+=[[70,50,24,'42'],[170,95,17,'18'],[285,55,20,'27'],[330,135,13,'9'],[120,150,11,'6'],[225,35,9,'4']].map(([x,y,r,t])=>`<circle cx="${x}" cy="${y}" r="${r+6}" fill="#ff8a73" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ff8a73"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#0b141b">${t}</text>`).join('');return g},
+ books:()=>{let g='';const c=['#6cb8ff','#ff8a73','#ffd166','#2f5b7c','#a3b4c0','#6cb8ff','#ff8a73'];c.forEach((k,i)=>{const h=90+(i*37%40),w=30+(i*13%14);g+=`<rect x="${60+i*42}" y="${150-h}" width="${w}" height="${h}" rx="3" fill="${k}"/>`});g+='<path d="M40 150H360" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>';return g},
+ simplify:()=>{const a=[[10,150],[35,118],[52,132],[74,92],[96,108],[118,66],[138,88],[164,48],[190,100],[210,76],[236,126],[262,88],[284,104],[310,58],[336,80],[360,40],[390,64]],b=[a[0],a[3],a[7],a[10],a[15],a[16]];
+  let g='';for(let x=0;x<=400;x+=40)g+=`<path d="M${x} 0V180" stroke="#ffffff0d"/>`;for(let y=0;y<=180;y+=40)g+=`<path d="M0 ${y}H400" stroke="#ffffff0d"/>`;
+  g+=`<polyline points="${a.join(' ')}" fill="none" stroke="#6cb8ff" stroke-width="2.5"/>`+a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#6cb8ff"/>`).join('');
+  g+=`<polyline points="${b.join(' ')}" fill="none" stroke="#ff8a73" stroke-width="4" stroke-linejoin="round"/>`+b.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ff8a73"/>`).join('');
+  g+='<text x="14" y="24" font-size="13" font-weight="600" fill="#a3b4c0">17 vertices → 6 after Turf.js simplify</text>';return g}
+};
+const thumb=p=>p.img?`<div class="thumb"><img src="${p.img}" alt="Screenshot of the ${p.t} showing a live reading on a map of Calgary" loading="lazy"></div>`:p.th?`<div class="thumb"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${TH[p.th]()}</svg></div>`:'';
+$('cards').innerHTML=projects.map(p=>`<article class="card">${thumb(p)}<div class="top"><span class="ic">${svgi(p.i)}</span><span>${p.w}</span></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.s.map(x=>`<span>${x}</span>`).join('')}</div><div class="links">${p.l.map(([a,h])=>`<a href="${h}">${a}</a>`).join('')}</div></article>`).join('');
 
 const skills=[
  ['map','Web GIS and mapping',['Leaflet.js','Mapbox','ArcGIS Online','Experience Builder','Turf.js']],
@@ -311,6 +349,32 @@ $('sk').innerHTML=skills.map(([i,h,c])=>`<div class="sk"><h3>${svgi(i)}${h}</h3>
  s+='<circle cx="300" cy="150" r="13" fill="#fff"/><circle cx="300" cy="150" r="6" fill="#0b141b"/>';
  $('fviz').innerHTML=s;
 }
+
+const flow=[
+ ['Collect','Satellite imagery, scanned maps, address spreadsheets, open data APIs and CAD files.','ArcGIS Pro, QGIS, Open Data APIs',
+  '<rect x="18" y="18" width="70" height="56" rx="4" fill="#2f5b7c"/><path d="M18 60 40 40l14 12 12-10 22 18v14H18z" fill="#6cb8ff" opacity=".7"/><rect x="58" y="38" width="74" height="56" rx="4" fill="#15232e" stroke="#6cb8ff"/><path d="M66 50h58M66 62h58M66 74h40M66 86h50" stroke="#a3b4c0" stroke-width="3"/>'],
+ ['Clean and georeference','Digitise features, fix attributes, geocode addresses and tie images to real coordinates.','GeoPandas, ArcGIS Pro, QGIS',
+  '<rect x="30" y="16" width="90" height="78" rx="4" fill="#15232e" stroke="#2f5b7c" stroke-width="2"/><path d="M40 80 62 44l18 22 14-14 18 28z" fill="#2f5b7c"/>'+[[30,16],[120,16],[30,94],[120,94]].map(([x,y])=>`<g stroke="#ff8a73" stroke-width="2.5"><path d="M${x-9} ${y}h18M${x} ${y-9}v18"/></g>`).join('')],
+ ['Store and analyse','Load into PostgreSQL/PostGIS, then run buffers, routing and spatial joins in SQL or Python.','PostGIS, SQL, Python',
+  '<ellipse cx="75" cy="26" rx="44" ry="12" fill="#2f5b7c"/><path d="M31 26v58c0 7 20 12 44 12s44-5 44-12V26" fill="#15232e" stroke="#2f5b7c" stroke-width="2"/><path d="M31 46c0 7 20 12 44 12s44-5 44-12M31 66c0 7 20 12 44 12s44-5 44-12" fill="none" stroke="#2f5b7c" stroke-width="2"/><circle cx="62" cy="80" r="16" fill="none" stroke="#ff8a73" stroke-width="2" stroke-dasharray="4 3"/><circle cx="62" cy="80" r="4" fill="#ff8a73"/>'],
+ ['Serve','Publish layers as REST APIs, GeoJSON endpoints and WMS/WFS services.','Flask, REST, WMS/WFS',
+  '<rect x="20" y="30" width="110" height="50" rx="8" fill="#15232e" stroke="#2f5b7c" stroke-width="2"/><text x="75" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#6cb8ff" font-family="Inter,sans-serif">GET /features</text><text x="75" y="70" text-anchor="middle" font-size="12" fill="#a3b4c0" font-family="Inter,sans-serif">application/geo+json</text><path d="M75 80v18M60 92l15 10 15-10" stroke="#6cb8ff" stroke-width="2.5" fill="none"/>'],
+ ['Map','Interactive web maps and dashboards, plus clean static maps for reports.','Leaflet, Mapbox, ArcGIS Online',
+  '<rect x="18" y="12" width="114" height="86" rx="8" fill="#16324a"/><path d="M18 70c26-14 44 10 70-4s30-18 44-12" stroke="#2a78c0" stroke-width="7" fill="none"/><path d="M30 30l30 20 30-8 30 22" stroke="#ffd166" stroke-width="3" fill="none"/><path d="M90 48c0-8 6-14 13-14s13 6 13 14c0 10-13 22-13 22S90 58 90 48z" fill="#ff8a73"/><circle cx="103" cy="47" r="4" fill="#16324a"/><rect x="24" y="80" width="30" height="5" fill="#fff"/><rect x="24" y="80" width="15" height="5" fill="#0b141b"/>']
+];
+$('flow').innerHTML=flow.map(([h,d,t,g])=>`<div class="step"><svg viewBox="0 0 150 110" aria-hidden="true">${g}</svg><h3>${h}</h3><p>${d}</p><div class="tools">${t}</div></div>`).join('');
+
+function topo(svg){
+ const W=svg.clientWidth||1200,H=svg.clientHeight||700;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const hills=[[.12,.2,.5],[.55,.9,.4],[.95,.35,.45],[.35,.5,.25]];let out='';
+ for(const [hx,hy,sz] of hills){const cx=hx*W,cy=hy*H,M=Math.max(W,H)*sz;
+  for(let i=1;i<=16;i++){const r=i*M/16;let d='';
+   for(let a=0;a<=72;a++){const t=a/72*6.2832,k=r*(1+.12*Math.sin(3*t+i*.35+hx*9)+.06*Math.cos(5*t-hy*7));d+=(a?'L':'M')+(cx+k*Math.cos(t)).toFixed(0)+' '+(cy+k*.75*Math.sin(t)).toFixed(0)}
+   out+=`<path class="${i%4?'':'k'}" d="${d}Z"/>`}}
+ svg.innerHTML=out;
+}
+const topoRO=new ResizeObserver(es=>es.forEach(e=>topo(e.target)));
+document.querySelectorAll('.topo-bg').forEach(el=>topoRO.observe(el));
 
 const cv=$('globe'),ctx=cv.getContext('2d');
 const places=[['Visakhapatnam',[83.22,17.69],'BTech'],['Jodhpur',[73.02,26.24],'ISRO'],['Kolkata',[88.36,22.57],'TCS'],['Hyderabad',[78.49,17.39],'TCS'],['Calgary',[-114.07,51.04],'MEng, today']];
